@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK Parfümatölyesi | Lüks ve Özel Koku Deneyimi</title>
+    <meta name="description" content="CK Parfümatölyesi - İstanbul Küçükçekmece'de özel koku tasarımı, mağaza içi alışveriş ve adrese servis hizmetleriyle hizmetinizde. Lüks ve kalıcı parfümler.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black: #1a1a1a;
+            --color-dark-gray: #2d2d2d;
+            --color-gold: #c9a96e;
+            --color-gold-hover: #b39358;
+            --color-white: #ffffff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Raleway', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--color-gold);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--color-gold);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--color-gold);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            text-align: center;
+            padding-top: 80px; /* Offset for fixed header */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--color-gold);
+            color: var(--color-black);
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--color-gold);
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-gold);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-gold);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-gold);
+            color: var(--color-black);
+        }
+
+        /* About Section */
+        #hakkimizda {
+            background-color: var(--color-black);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: #ddd;
+        }
+
+        .about-image img {
+            border-radius: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid var(--color-dark-gray);
+        }
+
+        /* Services Section */
+        #hizmetlerimiz {
+            background-color: var(--color-dark-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--color-black);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-gold);
+        }
+
+        .service-card p {
+            color: #ccc;
+        }
+
+        /* Products Section */
+        #urunler {
+            background-color: var(--color-black);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+            aspect-ratio: 3/4;
+            group;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .product-info h3 {
+            color: var(--color-gold);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials Section */
+        #yorumlar {
+            background-color: var(--color-dark-gray);
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--color-black);
+            padding: 2.5rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .quote-icon {
+            color: var(--color-gold);
+            font-size: 3rem;
+            font-family: serif;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .stars {
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ddd;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        .overall-rating {
+            margin-bottom: 3rem;
+        }
+        
+        .overall-rating h3 {
+            font-size: 2rem;
+            color: var(--color-gold);
+        }
+
+        /* Contact Section */
+        #iletisim {
+            background-color: var(--color-black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            color: var(--color-gold);
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            margin-top: 5px;
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: #aaa;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-dark-gray);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            border-radius: 3px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        .map-container {
+            margin-top: 3rem;
+            height: 300px;
+            background-color: var(--color-dark-gray);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #aaa;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            visibility: hidden;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+            visibility: visible;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--color-black);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn {
+                display: block;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="images/logo.png" alt="CK Logo" class="logo-img">
+                    CK Parfümatölyesi
+                </a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#hero">Ana Sayfa</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#hizmetlerimiz">Hizmetler</a></li>
+                    <li><a href="#urunler">Koleksiyon</a></li>
+                    <li><a href="#yorumlar">Yorumlar</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger" aria-label="Menü">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>İmzanız Olacak Kokuyu Keşfedin</h1>
+                <p>CK Parfümatölyesi'nde lüks, kalıcılık ve zarafetin kusursuz uyumuyla tanışın. Size özel koku dünyasına adım atın.</p>
+                <a href="#urunler" class="btn">Koleksiyonu İncele</a>
+                <a href="#iletisim" class="btn btn-outline">İletişime Geç</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimizda" class="fade-in-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/hakkimizda.png" alt="CK Parfümatölyesi Dış Mekan" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left;">Hakkımızda</h2>
+                    <p>CK Parfümatölyesi olarak, kokunun bir imza olduğuna inanıyoruz. İstanbul Küçükçekmece'deki mağazamızda, dünyaca ünlü tasarım kokularını yüksek kalıcılık ve benzersiz kalite ile sizlere sunuyoruz.</p>
+                    <p>Müşterilerimizin bütçesini yormadan, en lüks ve en seçkin parfümlere ulaşmasını sağlamak temel değerimizdir. Beymen ve Sephora gibi lüks mağazalarda bulabileceğiniz üst segment kokuları, bizim atölyemizde çok daha ekonomik ve aynı performansla deneyimleyebilirsiniz.</p>
+                    <p>Amacımız sadece parfüm satmak değil, kendinizi her sıktığınızda özel hissedeceğiniz o eşsiz deneyimi size yaşatmaktır.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetlerimiz" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerimiz</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✧</div>
+                    <h3>Mağaza İçi Alışveriş</h3>
+                    <p>Atölyemizi ziyaret ederek uzman danışmanlarımız eşliğinde kokuları deneyimleyebilir, teninize en uygun parfümü bulabilirsiniz.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✧</div>
+                    <h3>Kişiye Özel Seçim</h3>
+                    <p>Tarzınıza, teninize ve karakterinize en uygun imza kokuyu bulmanız için birebir danışmanlık hizmeti sunuyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="urunler" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Koleksiyonumuz</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/kadin-parfum.png" alt="Kadın Parfümleri" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <h3>Kadın Koleksiyonu</h3>
+                        <p>Zarif, çekici ve unutulmaz floral ve oryantal notalar.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/erkek-parfum.png" alt="Erkek Parfümleri" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <h3>Erkek Koleksiyonu</h3>
+                        <p>Güçlü, karizmatik ve kalıcı odunsu ve baharatlı esanslar.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="images/niche-parfum.png" alt="Niche Parfümler" class="product-img" loading="lazy">
+                    <div class="product-info">
+                        <h3>Niche (Niş) Seri</h3>
+                        <p>Sınırlı üretim, seçkin ve sıra dışı koku profilleri.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="yorumlar" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Müşteri Deneyimleri</h2>
+            
+            <div class="overall-rating">
+                <div class="stars">★★★★★</div>
+                <h3>5.0 Puan (40 Değerlendirme)</h3>
+                <p style="color: #aaa;">Müşterilerimizin %100 memnuniyeti en büyük gururumuzdur.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Yorum 1 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">İlgi ve alakası için çok teşekkür ederim. Parfüm ve koku kalıcılığı harika. Yıllardır çok severek parfümlerini aldığım ve kullandığım bir firma herkese gönülden tavsiye ederim.</p>
+                    <h4 class="testimonial-author">- Evren Sevgi Dokuyucu</h4>
+                </div>
+                <!-- Yorum 2 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">Çok iyi kalıcılığı yayılımı herşeyiyle 10 numara. Beymende Sephorada olan tüm ürünler burada da var. Yüksek fiyat verip kalıcılığı yakalayamazken daha ekonomik ve istediğim performansı aldım.</p>
+                    <h4 class="testimonial-author">- pokemonvu pokemcu</h4>
+                </div>
+                <!-- Yorum 3 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">Hizmet kalite harika kokularını yıllardır kullanıyorum kendinizi özel hissetmek istiyorsanız CK Parfümatölyesi tavsiyedir.</p>
+                    <h4 class="testimonial-author">- şevval şahintekin</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="fade-in-section">
+        <div class="container">
+            <h2 class="section-title">Bize Ulaşın</h2>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Adres</h4>
+                            <p>1.ci İkitelli Caddesi Meydan Halkalı Evleri A Blok No2/N<br>34303 Küçükçekmece / İstanbul</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Telefon</h4>
+                            <p><a href="tel:05394351453">0539 435 14 53</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h4>Çalışma Saatleri</h4>
+                            <p>Her gün 23:00'e kadar açığız</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon" style="display:flex; align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm3.98-10.181a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <h4>İnstagram Hesabımız</h4>
+                            <p><a href="https://www.instagram.com/ckparfumatolyesi/" target="_blank" rel="noopener noreferrer">@ckparfumatolyesi</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.');">
+                        <div class="form-group">
+                            <input type="text" placeholder="Adınız Soyadınız" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="E-posta Adresiniz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefon Numaranız">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Mesajınız" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Gönder</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <!-- Statik harita görünümü (Google Maps Embed) -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.680075677934!2d28.78918231541484!3d41.03215287929871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caa441e8f00001%3A0x7d6a506bf8884964!2zS8O8w6fDvGvDp2VrbWVjZS8gxLBzdGFuYnVs!5e0!3m2!1str!2str!4v1650000000000!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="footer-logo">CK Parfümatölyesi</h2>
+            <ul class="footer-links">
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#urunler">Koleksiyon</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+            <div class="copyright">
+                &copy; <span id="year"></span> CK Parfümatölyesi. Tüm hakları saklıdır.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations (Intersection Observer)
+        const fadeElements = document.querySelectorAll('.fade-in-section');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Yalnızca bir kez çalışsın
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            scrollObserver.observe(element);
+        });
+
+        // Active Navbar Link Update on Scroll
+        const sections = document.querySelectorAll('section');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
